@@ -291,15 +291,19 @@ def png_bytes(rgb):
 
 def main():
     data = png_bytes(render())
+    # Prefer /output (the grader's folder); fall back beside the script.
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.png"
         with open(path, "wb") as fh:
             fh.write(data)
     except OSError:
-        with open("entry.png", "wb") as fh:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+        with open(path, "wb") as fh:
             fh.write(data)
+    print(f"wrote {path} ({len(data)} bytes)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
